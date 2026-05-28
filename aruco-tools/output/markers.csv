@@ -1,0 +1,2 @@
+image,marker_id,tx,ty,tz,qx,qy,qz,qw,px,py
+test_marker,23,-0.00012509,-0.00012509,0.131343,0.5,0.5,-0.5,0.5,319.5,239.5

@@ -1,0 +1,37 @@
+%YAML:1.0
+---
+# Camera intrinsic parameters
+# Rectified mode (use_rectified: 1): camera_matrix is a 3x3 K matrix, distortion is ignored
+# Raw mode (use_rectified: 0): camera_matrix is 3x3 K matrix, distortion_coeffs is used
+camera_matrix: !!opencv-matrix
+  rows: 3
+  cols: 3
+  dt: d
+  data: [ 525.0, 0.0, 320.0, 0.0, 525.0, 240.0, 0.0, 0.0, 1.0 ]
+distortion_coeffs: !!opencv-matrix
+  rows: 4
+  cols: 1
+  dt: d
+  data: [ 0.0, 0.0, 0.0, 0.0 ]
+image_width: 640
+image_height: 480
+use_rectified: 1
+
+# Marker to track (single marker mode)
+marker_id: 23
+marker_size: 0.05  # meters
+
+# Detection parameters
+# detection_mode: "DM_NORMAL" | "DM_FAST" | "DM_VIDEO_FAST"
+detection_mode: "DM_FAST"
+min_marker_size: 0.02  # fraction of image area, 0 = no limit
+
+# I/O paths
+input_dir: "./input"
+output_dir: "./output"
+
+# Optional output files (0=off, 1=on). Disabled to save disk space.
+save_result_image: 1   # annotated image with markers & 3D axes (*_result.png)
+save_debug_image: 0    # thresholded binary image from detector (*_debug.png)
+save_pose_file: 0      # individual pose text file per image (*_pose.txt)
+# markers.csv is always generated regardless of these flags.
